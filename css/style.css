@@ -443,3 +443,8 @@ input::placeholder {
     transition: none !important;
   }
 }
+
+.nav-row{grid-column:1/-1;margin-bottom:8px}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:#17332B;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.nav-btn:hover{opacity:.9}
+.nav-btn:focus-visible{outline:3px solid #2F6DB5;outline-offset:2px}
