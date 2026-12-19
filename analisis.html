@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard SyariahID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/analisis.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="sub gold">Induk: SyariahID</p>
+      <h1>Dashboard Pemasaran Digital dan Analisis Konten</h1>
+      <p class="sub">Data tersimpan di browser ini. Ekspor CSV secara berkala sebagai cadangan.</p>
+    </div>
+    <div class="chips" id="periode" role="group" aria-label="Periode">
+      <button class="chip" data-hari="7">7 hari</button>
+      <button class="chip on" data-hari="30">30 hari</button>
+      <button class="chip" data-hari="90">90 hari</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="akun-tabs" role="group" aria-label="Pilih akun"></div>
+
+  <h2 class="sec">1. Analisis konten</h2>
+  <section class="grid g4">
+    <div class="card"><p class="lbl">Total pengikut</p><p class="big" id="k-pengikut">—</p></div>
+    <div class="card"><p class="lbl">Jangkauan</p><p class="big" id="k-jangkauan">—</p></div>
+    <div class="card"><p class="lbl">Engagement rate</p><p class="big" id="k-er">—</p></div>
+    <div class="card"><p class="lbl">Konten tayang</p><p class="big" id="k-konten">—</p></div>
+  </section>
+  <section class="grid g2">
+    <div class="card"><h3>Tren jangkauan</h3><p class="sub">Satu garis per akun</p><svg id="tren" viewBox="0 0 520 220" role="img" aria-label="Grafik tren jangkauan"></svg></div>
+    <div class="card"><h3>Perbandingan akun</h3><p class="sub">Engagement rate</p><div id="banding" class="stack"></div></div>
+  </section>
+
+  <h2 class="sec">2. Pemasaran digital: dari konten ke klien</h2>
+  <section class="grid g4">
+    <div class="card"><p class="lbl">Klik profil dan link</p><p class="big" id="k-klik">—</p></div>
+    <div class="card"><p class="lbl">Leads masuk</p><p class="big" id="k-leads">—</p></div>
+    <div class="card"><p class="lbl">Konversi (klien)</p><p class="big" id="k-konversi">—</p><p class="sub" id="k-rate">—</p></div>
+    <div class="card"><p class="lbl">Biaya per lead</p><p class="big" id="k-cpl">—</p><p class="sub" id="k-biaya">—</p></div>
+  </section>
+  <section class="card"><h3>Corong pemasaran</h3><p class="sub">Persentase di kanan adalah bagian dari tahap sebelumnya.</p><div id="corong" class="stack"></div></section>
+  <section><h3>Tujuan konversi per akun</h3><div id="tujuan" class="grid g3"></div></section>
+
+  <h2 class="sec">3. Input data dan evaluasi</h2>
+  <section class="grid g2">
+    <form class="card" id="form">
+      <h3>Input data mingguan</h3>
+      <div class="fields">
+        <label>Akun<select name="akun" id="f-akun"></select></label>
+        <label>Tanggal<input type="date" name="tanggal" required></label>
+        <label>Pengikut<input type="number" min="0" name="pengikut" value="0"></label>
+        <label>Jangkauan<input type="number" min="0" name="jangkauan" value="0"></label>
+        <label>Interaksi (like, komentar, simpan, bagikan)<input type="number" min="0" name="interaksi" value="0"></label>
+        <label>Jumlah konten<input type="number" min="0" name="konten" value="0"></label>
+        <label>Klik profil dan link<input type="number" min="0" name="klik" value="0"></label>
+        <label>Leads masuk<input type="number" min="0" name="leads" value="0"></label>
+        <label>Konversi (klien)<input type="number" min="0" name="konversi" value="0"></label>
+        <label>Biaya iklan (Rp)<input type="number" min="0" name="biaya" value="0"></label>
+      </div>
+      <div class="row"><button class="pri" type="submit">Simpan data</button><button class="chip" type="button" id="csv">Ekspor CSV</button></div>
+    </form>
+    <div class="card">
+      <h3>Catatan evaluasi</h3>
+      <label class="note">Apa yang dipelajari dan akan diubah minggu depan?<textarea id="catatan" rows="5"></textarea></label>
+      <h3 class="gap">Data terbaru</h3>
+      <div id="riwayat" class="stack"></div>
+    </div>
+  </section>
+</main>
+<script src="js/analisis.js"></script>
+</body>
+</html>
