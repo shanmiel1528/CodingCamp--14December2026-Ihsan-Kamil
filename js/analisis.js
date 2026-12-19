@@ -10,8 +10,8 @@
   ];
   var KEY = 'syariahid.analisis.v1', NOTE = 'syariahid.catatan.v1';
   var st = { akun: 'all', hari: 30, data: read(KEY, []) };
-var SHEET_URL = 'TEMPEL-URL-EXEC-DI-SINI';
-var KUNCI_SHEET = 'keluargakusyariahid';
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbw-MpDcU1h4pGc5DZevsfzK-p8yT3UfFQEMi6J7q1eBWFXcg9eYaN7h3W9BUYJi7lMp/exec';
+var KUNCI_SHEET = 'kamil';
 
   var $ = function (s) { return document.querySelector(s); };
 
