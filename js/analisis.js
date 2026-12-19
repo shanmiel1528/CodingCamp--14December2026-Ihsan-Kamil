@@ -10,6 +10,9 @@
   ];
   var KEY = 'syariahid.analisis.v1', NOTE = 'syariahid.catatan.v1';
   var st = { akun: 'all', hari: 30, data: read(KEY, []) };
+var SHEET_URL = 'TEMPEL-URL-EXEC-DI-SINI';
+var KUNCI_SHEET = 'keluargakusyariahid';
+
   var $ = function (s) { return document.querySelector(s); };
 
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -32,7 +35,29 @@
     return t;
   }
   function set(id, v) { $('#' + id).textContent = v; }
-
+function setStatus(t) { $('#status').textContent = t; }
+function kirim(o) {
+  if (!SHEET_URL) return;
+  var p = Object.assign({}, o, { kunci: KUNCI_SHEET });
+  fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { setStatus(j.ok ? 'Tersimpan di Google Sheets.' : 'Gagal: ' + j.error); })
+    .catch(function () { setStatus('Gagal terhubung ke Google Sheets. Data hanya tersimpan di browser ini.'); });
+}
+function muat() {
+  if (!SHEET_URL) return;
+  fetch(SHEET_URL + '?kunci=' + encodeURIComponent(KUNCI_SHEET))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok) return;
+      st.data = j.data.map(function (e) {
+        Object.keys(e).forEach(function (k) { if (k !== 'akun' && k !== 'tanggal') e[k] = Number(e[k]) || 0; });
+        return e;
+      });
+      write(KEY, st.data); render();
+    })
+    .catch(function () {});
+}
   function render() {
     var all = period();
     var ids = st.akun === 'all' ? AK.map(function (a) { return a.id; }) : [st.akun];
@@ -131,7 +156,7 @@
     e.preventDefault();
     var f = new FormData(this), o = { id: Date.now() };
     f.forEach(function (v, k) { o[k] = (k === 'akun' || k === 'tanggal') ? v : Math.max(0, Number(v) || 0); });
-    st.data.push(o); write(KEY, st.data); render();
+    st.data.push(o); write(KEY, st.data); render(); kirim(o);
   });
   $('#riwayat').addEventListener('click', function (e) {
     var b = e.target.closest('[data-del]'); if (!b) return;
@@ -151,4 +176,5 @@
   tabs();
   $('#form').elements.tanggal.value = new Date().toISOString().slice(0, 10);
   render();
+muat();
 })();
