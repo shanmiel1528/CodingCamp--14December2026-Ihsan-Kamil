@@ -39,10 +39,17 @@ function setStatus(t) { $('#status').textContent = t; }
 function kirim(o) {
   if (!SHEET_URL) return;
   var p = Object.assign({}, o, { kunci: KUNCI_SHEET });
-  fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { setStatus(j.ok ? 'Tersimpan di Google Sheets.' : 'Gagal: ' + j.error); })
-    .catch(function () { setStatus('Gagal terhubung ke Google Sheets. Data hanya tersimpan di browser ini.'); });
+    fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      try {
+        var j = JSON.parse(t);
+        setStatus(j.ok ? 'Tersimpan di Google Sheets.' : 'Gagal: ' + j.error);
+      } catch (e) {
+        setStatus('Jawaban bukan JSON: ' + t.slice(0, 80));
+      }
+    })
+    .catch(function (err) { setStatus('Gagal terhubung: ' + err.message); });
 }
 function muat() {
   if (!SHEET_URL) return;
