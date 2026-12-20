@@ -179,6 +179,19 @@ function muat() {
   });
   $('#catatan').value = read(NOTE, '');
   $('#catatan').addEventListener('input', function () { write(NOTE, this.value); });
+var TEMA_KEY = 'syariahid.tema.v1', TEMAS = ['terang', 'gelap', 'navy', 'hijau'];
+function setTema(t) {
+  if (TEMAS.indexOf(t) < 0) t = 'terang';
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('#tema button').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-tema') === t);
+  });
+  write(TEMA_KEY, t);
+}
+$('#tema').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (b) setTema(b.getAttribute('data-tema'));
+});
+setTema(read(TEMA_KEY, 'terang'));
 
   tabs();
   $('#form').elements.tanggal.value = new Date().toISOString().slice(0, 10);
