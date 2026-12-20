@@ -49,5 +49,24 @@
     a.addEventListener('click', function () { pilih($('#t-' + a.getAttribute('data-tab')), false); });
   });
 
+  var TEMA_KEY = 'syariahid.tema.v1', TEMAS = ['terang', 'gelap', 'navy', 'hijau'];
+  var NAMA = { terang: 'Terang', gelap: 'Gelap', navy: 'Navy', hijau: 'Hijau' };
+  function bacaTema() {
+    try { var v = JSON.parse(localStorage.getItem(TEMA_KEY)); return TEMAS.indexOf(v) > -1 ? v : 'terang'; }
+    catch (e) { return 'terang'; }
+  }
+  function setTema(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    var b = document.getElementById('tema');
+    if (b) b.textContent = NAMA[t];
+    try { localStorage.setItem(TEMA_KEY, JSON.stringify(t)); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#tema')) return;
+    var t = document.documentElement.getAttribute('data-theme') || 'terang';
+    setTema(TEMAS[(TEMAS.indexOf(t) + 1) % TEMAS.length]);
+  });
+  setTema(bacaTema());
+
   $('#thn').textContent = new Date().getFullYear();
 })();

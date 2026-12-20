@@ -180,16 +180,16 @@ function muat() {
   $('#catatan').value = read(NOTE, '');
   $('#catatan').addEventListener('input', function () { write(NOTE, this.value); });
 var TEMA_KEY = 'syariahid.tema.v1', TEMAS = ['terang', 'gelap', 'navy', 'hijau'];
+var NAMA = { terang: 'Terang', gelap: 'Gelap', navy: 'Navy', hijau: 'Hijau' };
 function setTema(t) {
   if (TEMAS.indexOf(t) < 0) t = 'terang';
   document.documentElement.setAttribute('data-theme', t);
-  document.querySelectorAll('#tema button').forEach(function (b) {
-    b.classList.toggle('on', b.getAttribute('data-tema') === t);
-  });
+  $('#tema').textContent = NAMA[t];
   write(TEMA_KEY, t);
 }
-$('#tema').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (b) setTema(b.getAttribute('data-tema'));
+$('#tema').addEventListener('click', function () {
+  var t = document.documentElement.getAttribute('data-theme') || 'terang';
+  setTema(TEMAS[(TEMAS.indexOf(t) + 1) % TEMAS.length]);
 });
 setTema(read(TEMA_KEY, 'terang'));
 
